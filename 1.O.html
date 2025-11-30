@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>About Us — Student Developers</title>
+  <meta name="description" content="We are a group of enthusiastic learners building clean, modern, responsive websites using HTML, CSS, JavaScript and more." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0b0f1a;
+      --card:#111829;
+      --muted:#9fb0c9;
+      --text:#e7eefb;
+      --accent:#7c5cff;
+      --accent-2:#3dd5f3;
+      --ring: 0 0 0 3px rgba(124,92,255,.35);
+      --radius: 18px;
+      --shadow: 0 10px 30px rgba(2,6,23,.35);
+      --shadow-soft: 0 6px 18px rgba(2,6,23,.25);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; font-family:'Inter',system-ui,Segoe UI,Roboto,Helvetica,Arial,sans-serif;
+      background: radial-gradient(1200px 600px at 80% -10%, rgba(124,92,255,.25), transparent 60%),
+                  radial-gradient(900px 500px at 10% 10%, rgba(61,213,243,.18), transparent 55%),
+                  var(--bg);
+      color:var(--text);
+      line-height:1.6;
+      letter-spacing: .2px;
+    }
+    a{color:inherit; text-decoration:none}
+    img{max-width:100%; display:block}
+    .container{width:min(1120px, 92vw); margin-inline:auto}
+    .btn{
+      display:inline-flex; align-items:center; gap:.6rem; padding:.9rem 1.1rem;
+      border-radius:14px; font-weight:600; border:1px solid rgba(255,255,255,.12);
+      background: linear-gradient(180deg, rgba(124,92,255,.95), rgba(124,92,255,.75));
+      color:#fff; box-shadow: var(--shadow);
+      transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+    }
+    .btn:hover{ transform: translateY(-2px); box-shadow:0 16px 36px rgba(124,92,255,.35)}
+    .btn.secondary{
+      background: rgba(255,255,255,.06);
+      border:1px solid rgba(255,255,255,.16);
+      backdrop-filter: blur(10px);
+    }
+    header.nav{
+      position:sticky; top:0; z-index:40; backdrop-filter:saturate(140%) blur(8px);
+      background:rgba(11,15,26,.7); border-bottom:1px solid rgba(255,255,255,.08)
+    }
+    .nav-inner{display:flex; align-items:center; justify-content:space-between; padding:.9rem 0}
+    .brand{display:flex; align-items:center; gap:.7rem}
+    .brand .logo{width:34px; height:34px; border-radius:10px; background:linear-gradient(135deg,var(--accent),var(--accent-2)); box-shadow: var(--shadow-soft)}
+    .brand span{font-weight:800; letter-spacing:.4px}
+    .nav-links{display:flex; gap:1rem; flex-wrap:wrap}
+    .nav-links a{padding:.55rem .8rem; border-radius:10px; border:1px solid transparent}
+    .nav-links a:hover{border-color:rgba(255,255,255,.12); background:rgba(255,255,255,.04)}
+
+    .hero{padding: clamp(3rem, 6vw, 6rem) 0 2rem 0; position:relative}
+    .grid-hero{display:grid; grid-template-columns: 1.05fr .95fr; gap:2rem; align-items:center}
+    .badge{display:inline-flex; gap:.5rem; align-items:center; padding:.4rem .7rem; border:1px solid rgba(255,255,255,.14); border-radius:999px; font-size:.85rem; color:var(--muted); background:rgba(255,255,255,.04)}
+    .title{font-size:clamp(1.8rem,4.2vw,3.2rem); line-height:1.15; margin:.8rem 0}
+    .subtitle{color:var(--muted); font-size:1.05rem; max-width:50ch}
+    .cta{margin-top:1.2rem; display:flex; gap:.8rem; flex-wrap:wrap}
+    .hero-card{background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02)); border:1px solid rgba(255,255,255,.12); border-radius:var(--radius); padding:1rem; box-shadow:var(--shadow-soft)}
+
+    section{padding: clamp(2.5rem, 5vw, 4rem) 0}
+    .section-title{font-size:1.6rem; margin-bottom:1rem}
+    .muted{color:var(--muted)}
+    .cards{display:grid; grid-template-columns: repeat(3, 1fr); gap:1rem}
+    .card{background:var(--card); border:1px solid rgba(255,255,255,.08); border-radius:var(--radius); padding:1.1rem; box-shadow: var(--shadow-soft)}
+
+    .about p{margin:.6rem 0}
+
+    .skills-list{display:grid; grid-template-columns: repeat(4, 1fr); gap:.8rem}
+    .chip{padding:.55rem .8rem; border-radius:999px; border:1px solid rgba(255,255,255,.12); background:rgba(255,255,255,.04); text-align:center}
+
+    .team{display:grid; grid-template-columns: repeat(4, 1fr); gap:1rem}
+    .member{background:var(--card); border:1px solid rgba(255,255,255,.08); border-radius:var(--radius); padding:1rem; text-align:center}
+    .avatar{width:72px; height:72px; border-radius:50%; margin-inline:auto; background:linear-gradient(135deg,var(--accent),var(--accent-2))}
+
+    form{display:grid; gap:.8rem; max-width:640px}
+    input, textarea{
+      width:100%; padding:.9rem 1rem; border-radius:12px; border:1px solid rgba(255,255,255,.16); background:rgba(255,255,255,.04); color:var(--text)
+    }
+    input:focus, textarea:focus{outline:none; box-shadow: var(--ring);}
+    footer{padding:2rem 0; color:var(--muted); border-top:1px solid rgba(255,255,255,.08)}
+
+    @media (max-width: 980px){
+      .grid-hero{grid-template-columns: 1fr}
+      .team{grid-template-columns: 1fr 1fr}
+      .skills-list{grid-template-columns: 1fr 1fr}
+      .cards{grid-template-columns: 1fr 1fr}
+    }
+    @media (max-width: 560px){
+      .team, .cards{grid-template-columns: 1fr}
+    }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="#top" aria-label="Student Developers home">
+        <div class="logo" aria-hidden="true"></div>
+        <span>Student Developers</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#team">Team</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero container">
+      <div class="grid-hero">
+        <div>
+          <span class="badge">We build & learn together</span>
+          <h1 class="title">We are a group of enthusiastic learners working on web development projects.</h1>
+          <p class="subtitle">Our goal is to build clean, modern and responsive websites using HTML, CSS, JavaScript, and other latest technologies — with a strong focus on teamwork and problem-solving.</p>
+          <div class="cta">
+            <a class="btn" href="#contact">Contact Us</a>
+          </div>
+        </div>
+        <div class="hero-card">
+          <div class="cards">
+            <div class="card"><h3>Clean UI</h3><p class="muted">Minimal, accessible interfaces with thoughtful spacing, typography and contrast.</p></div>
+            <div class="card"><h3>Responsive</h3><p class="muted">Mobile-first layouts that adapt beautifully from phones to desktops.</p></div>
+            <div class="card"><h3>Modern Stack</h3><p class="muted">HTML, CSS, JavaScript — plus the latest tools we’re learning every week.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="about container">
+      <h2 class="section-title">About Us</h2>
+      <p>We’re a student-run group obsessed with building real, usable projects. We collaborate on ideas, break problems down, and ship small iterations fast. Each project helps us practice clean code, version control, and UI/UX thinking.</p>
+      <p class="muted">Areas of interest: landing pages, dashboards, components, small apps and open-source contributions.</p>
+    </section>
+
+    <section id="skills" class="container">
+      <h2 class="section-title">Skills & Tools</h2>
+      <div class="skills-list">
+        <div class="chip">HTML5 & Semantic Markup</div>
+        <div class="chip">Modern CSS (Flex/Grid)</div>
+        <div class="chip">Responsive Design</div>
+        <div class="chip">Vanilla JS / DOM</div>
+        <div class="chip">Git & GitHub</div>
+        <div class="chip">Figma → Code</div>
+        <div class="chip">Accessibility (a11y)</div>
+        <div class="chip">Performance Basics</div>
+      </div>
+    </section>
+
+    <section id="team" class="container">
+      <h2 class="section-title">Meet the Team</h2>
+      <div class="team">
+        <div class="member">
+          <div class="avatar" aria-hidden="true"></div>
+          <h3>Member One</h3>
+          <p class="muted">Front-end & UI</p>
+        </div>
+        <div class="member">
+          <div class="avatar" aria-hidden="true"></div>
+          <h3>Member Two</h3>
+          <p class="muted">JavaScript & Logic</p>
+        </div>
+        <div class="member">
+          <div class="avatar" aria-hidden="true"></div>
+          <h3>Member Three</h3>
+          <p class="muted">Design to Code</p>
+        </div>
+        <div class="member">
+          <div class="avatar" aria-hidden="true"></div>
+          <h3>Member Four</h3>
+          <p class="muted">Docs & QA</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="container">
+      <h2 class="section-title">Contact</h2>
+      <p class="muted">Want to collaborate or review our work? Send a quick message below.</p>
+      <form onsubmit="event.preventDefault(); alert('Thanks! Your message was captured (demo).');">
+        <div class="grid" style="display:grid; grid-template-columns: 1fr 1fr; gap:.8rem;">
+          <input required type="text" name="name" placeholder="Your name" />
+          <input required type="email" name="email" placeholder="Email" />
+        </div>
+        <textarea required name="message" rows="5" placeholder="Your message"></textarea>
+        <button class="btn" type="submit">Send Message</button>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div style="display:flex; justify-content:space-between; gap:1rem; flex-wrap:wrap; align-items:center;">
+        <p>© <span id="year"></span> Student Developers. Built with HTML, CSS & JS — no Canva watermark.</p>
+        <div style="display:flex; gap:.6rem; align-items:center;">
+          <a class="btn secondary" href="#top">Back to top</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', e=>{
+        const id = a.getAttribute('href');
+        if(id.length > 1){
+          e.preventDefault();
+          document.querySelector(id).scrollIntoView({behavior:'smooth'});
+        }
+      });
+    });
+  </script>
+</body>
+</html>
